@@ -37,7 +37,7 @@ class SortingSolution:
 
         return sorted_arr if not descending else sorted_arr[::-1]
 
-    def merge_sort(self, arr: list[int], descending: bool=False) -> list[int]:
+    def merge_sort_alg(self, arr: list[int], descending: bool=False) -> list[int]:
         if len(arr) < 2:
             return arr
 
@@ -49,4 +49,9 @@ class SortingSolution:
         for i in range(len(arr) // 2, len(arr)):
             arr_right.append(arr[i])
 
-        return self.merge(self.merge_sort(arr_left), self.merge_sort(arr_right), descending)
+        return self.merge(self.merge_sort_alg(arr_left), self.merge_sort_alg(arr_right), descending)
+
+    def merge_sort(self, descending: bool=False) -> list[int]:
+        copy_arr = self.init_data.copy()
+
+        return merge_sort_alg(copy_arr, descending)
