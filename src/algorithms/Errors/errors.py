@@ -1,0 +1,2 @@
+class IncorrectNode(Exception):
+    pass
