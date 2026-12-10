@@ -54,4 +54,4 @@ class SortingSolution:
     def merge_sort(self, descending: bool=False) -> list[int]:
         copy_arr = self.init_data.copy()
 
-        return merge_sort_alg(copy_arr, descending)
+        return self.merge_sort_alg(copy_arr, descending)
