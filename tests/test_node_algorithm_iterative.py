@@ -26,7 +26,7 @@ def test_incorrect_type():
     solution = SolutionListNode()
 
     with pytest.raises(IncorrectNode):
-        assert solution.iteration_solution(node_head)
+        solution.iteration_solution(node_head)
 
 def test_one_node():
     node_head = ListNode(1)

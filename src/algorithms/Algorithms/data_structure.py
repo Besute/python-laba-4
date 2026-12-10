@@ -61,3 +61,5 @@ class BinaryTree:
     def __iter__(self):
         return iter(self.__heap)
 
+    def __bool__(self):
+        return bool(self.__heap)

@@ -1,9 +1,10 @@
 from dataclasses import dataclass, field
+from typing import Any
 
 @dataclass
 class SortingSolution:
-    init_data: list[int] = field(default_factory=list)
-    sorted_data: list[int] | None = None
+    init_data: list[Any] = field(default_factory=list)
+    sorted_data: list[Any] | None = None
 
     def bubble_sort(self, descending: bool=False) -> None:
         copy_data = self.init_data.copy()
@@ -15,7 +16,7 @@ class SortingSolution:
         self.sorted_data = copy_data.copy() if not descending else copy_data.copy()[::-1]
 
     @staticmethod
-    def merge(first_arr: list[int], second_arr: list[int], descending: bool) -> list[int]:
+    def merge(first_arr: list[Any], second_arr: list[Any], descending: bool) -> list[Any]:
         pointer_1 = pointer_2 = 0
         sorted_arr = []
 
@@ -37,7 +38,7 @@ class SortingSolution:
 
         return sorted_arr if not descending else sorted_arr[::-1]
 
-    def merge_sort_alg(self, arr: list[int], descending: bool=False) -> list[int]:
+    def merge_sort_alg(self, arr: list[Any], descending: bool=False) -> list[Any]:
         if len(arr) < 2:
             return arr
 
@@ -51,7 +52,7 @@ class SortingSolution:
 
         return self.merge(self.merge_sort_alg(arr_left), self.merge_sort_alg(arr_right), descending)
 
-    def merge_sort(self, descending: bool=False) -> list[int]:
+    def merge_sort(self, descending: bool=False) -> list[Any]:
         copy_arr = self.init_data.copy()
 
-        return self.merge_sort_alg(copy_arr, descending)
+        self.sorted_data = self.merge_sort_alg(copy_arr, descending)
