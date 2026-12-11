@@ -1,13 +1,15 @@
 import tracemalloc
 
+from datetime import datetime
 from functools import wraps
 from pathlib import Path
+from textwrap import dedent
 from time import perf_counter
-
-report_path = Path(__file__).parent.parent.parent.parent.parent / "reports"
 
 
 def benchmarking(func):
+    report_path = Path("reports") / f"{func.__name__}.md"
+
     @wraps(func)
     def wrapper(*args, **kwargs):
         start_t = perf_counter()
@@ -16,9 +18,30 @@ def benchmarking(func):
         current, peak = tracemalloc.get_traced_memory()
         tracemalloc.stop()
         end_t = perf_counter()
-        report_path.mkdir(parents=True, exist_ok=True)
+        report_path.parent.mkdir(parents=True, exist_ok=True)
+        report = dedent(
+            f"""
+            # Benchmark Report
+
+            ## General information
+
+            | Parameter | Value |
+            |---|---|
+            | Function | `{func.__name__}` |
+            | Date | {datetime.now():%Y-%m-%d %H:%M:%S} |
+
+            ## Performance
+
+            | Metric | Result |
+            |---|---:|
+            | Execution time | {end_t - start_t:.6f} s |
+            | Peak memory | {peak / 1024 ** 2:.4f} MiB |
+
+            ---
+        """
+        ).strip()
         report_path.write_text(
-            f"Function {func.__name__} took {end_t - start_t:.3f} seconds and took peak memory: {peak / 1024 ** 2:.4f} MiB",
+            report,
             encoding="utf-8",
         )
 

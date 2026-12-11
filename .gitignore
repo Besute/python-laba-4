@@ -4,3 +4,4 @@ src/streamstats/data
 src/streamstats/output/*
 tests/output
 tests/data/large.jsonl
+reports/
