@@ -63,3 +63,7 @@ class BinaryTree:
 
     def __bool__(self):
         return bool(self.__heap)
+
+    @property
+    def data(self):
+        return tuple(self.__heap.copy())
