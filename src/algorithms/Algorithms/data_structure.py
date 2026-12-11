@@ -1,4 +1,5 @@
 from dataclasses import dataclass, field
+from algorithms.Structures.node import ListNode
 
 @dataclass
 class BinaryTree:
@@ -67,3 +68,26 @@ class BinaryTree:
     @property
     def data(self):
         return tuple(self.__heap.copy())
+
+@dataclass
+class Queue:
+    __head: ListNode | None = None
+    __tail: ListNode | None = None
+
+    def add(self, element: ListNode) -> None:
+        if self.__head is None:
+            self.__head = element
+            self.__tail = element
+            return
+
+        self.__tail.next = element
+        self.__tail = self.__tail.next
+
+    def get(self) -> int | float:
+        if self.__head is None:
+            raise IndexError('Queue is empty')
+        elem = self.__head.val
+        self.__head = self.__head.next
+        if self.__head is None:
+            self.__tail = None
+        return elem
