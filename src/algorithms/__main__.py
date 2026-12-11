@@ -1,3 +1,5 @@
+from .Decorators.decorators import benchmarking
+
 def main():
     pass
 
